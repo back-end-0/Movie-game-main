@@ -20,6 +20,16 @@
     <link rel="stylesheet" href="rps.css">
     <link rel="stylesheet" href="puzzle.css">
     <link rel="stylesheet" href="colormatch.css">
+    <link rel="stylesheet" href="reaction.css">
+    <link rel="stylesheet" href="breakout.css">
+    <link rel="stylesheet" href="whackmole.css">
+    <link rel="stylesheet" href="mathgame.css">
+    <link rel="stylesheet" href="dodge.css">
+    <link rel="stylesheet" href="spotdiff.css">
+    <link rel="stylesheet" href="wordsearch.css">
+    <link rel="stylesheet" href="balloon.css">
+    <link rel="stylesheet" href="towerstack.css">
+    <link rel="stylesheet" href="catchfruit.css">
     <link rel="stylesheet" href="all.min.css">
     <title>Mini Games - ألعاب مصغرة</title>
 </head>
@@ -29,6 +39,13 @@
 
         <!-- ========== MAIN MENU ========== -->
         <div id="mainMenu" class="screen active">
+            <!-- Logo / Branding -->
+            <div class="brand-logo">
+                <div class="brand-avatar">A</div>
+                <div class="brand-info">
+                    <span class="brand-name">Ahmed Alaa</span>
+                </div>
+            </div>
             <header class="game-header">
                 <h1 class="game-title">
                     <span class="title-icon">🎮</span>
@@ -113,7 +130,60 @@
                     <span class="menu-card-title" data-i18n="menuColor">تطابق الألوان</span>
                     <span class="menu-card-desc" data-i18n="menuColorDesc">اختر اللون الصحيح</span>
                 </button>
+                <button class="menu-card" data-game="reaction">
+                    <span class="menu-card-icon">⚡</span>
+                    <span class="menu-card-title" data-i18n="menuReaction">سرعة الردة</span>
+                    <span class="menu-card-desc" data-i18n="menuReactionDesc">اختبر سرعة ردة فعلك</span>
+                </button>
+                <button class="menu-card" data-game="breakout">
+                    <span class="menu-card-icon">🧱</span>
+                    <span class="menu-card-title" data-i18n="menuBreakout">كسر الطوب</span>
+                    <span class="menu-card-desc" data-i18n="menuBreakoutDesc">كسر الطوب بالكرة</span>
+                </button>
+                <button class="menu-card" data-game="whackmole">
+                    <span class="menu-card-icon">🐹</span>
+                    <span class="menu-card-title" data-i18n="menuWhack">اضرب الخلد</span>
+                    <span class="menu-card-desc" data-i18n="menuWhackDesc">اضرب قبل ما يختفي</span>
+                </button>
+                <button class="menu-card" data-game="mathgame">
+                    <span class="menu-card-icon">🔢</span>
+                    <span class="menu-card-title" data-i18n="menuMath">تحدي الرياضيات</span>
+                    <span class="menu-card-desc" data-i18n="menuMathDesc">حل المسائل بسرعة</span>
+                </button>
+                <button class="menu-card" data-game="dodge">
+                    <span class="menu-card-icon">💥</span>
+                    <span class="menu-card-title" data-i18n="menuDodge">تفادي السقوط</span>
+                    <span class="menu-card-desc" data-i18n="menuDodgeDesc">اجمع العملات وتفادى</span>
+                </button>
+                <button class="menu-card" data-game="spotdiff">
+                    <span class="menu-card-icon">🔍</span>
+                    <span class="menu-card-title" data-i18n="menuSpot">اوجد الاختلاف</span>
+                    <span class="menu-card-desc" data-i18n="menuSpotDesc">اكتشف الرمز المختلف</span>
+                </button>
+                <button class="menu-card" data-game="wordsearch">
+                    <span class="menu-card-icon">🔠</span>
+                    <span class="menu-card-title" data-i18n="menuWS">البحث عن الكلمات</span>
+                    <span class="menu-card-desc" data-i18n="menuWSDesc">ابحث عن الكلمات المخفية</span>
+                </button>
+                <button class="menu-card" data-game="balloon">
+                    <span class="menu-card-icon">🎈</span>
+                    <span class="menu-card-title" data-i18n="menuBalloon">فرقع البالونات</span>
+                    <span class="menu-card-desc" data-i18n="menuBalloonDesc">فرقع أكبر عدد</span>
+                </button>
+                <button class="menu-card" data-game="towerstack">
+                    <span class="menu-card-icon">🏗️</span>
+                    <span class="menu-card-title" data-i18n="menuTower">بناء البرج</span>
+                    <span class="menu-card-desc" data-i18n="menuTowerDesc">ابني أعلى برج</span>
+                </button>
+                <button class="menu-card" data-game="catchfruit">
+                    <span class="menu-card-icon">🍎</span>
+                    <span class="menu-card-title" data-i18n="menuFruit">التقط الفواكه</span>
+                    <span class="menu-card-desc" data-i18n="menuFruitDesc">التقط وتجنب القنابل</span>
+                </button>
             </div>
+            <footer class="brand-footer">
+                <span data-i18n="brandFooter">صنع بواسطة</span> <strong>Ahmed Alaa</strong>
+            </footer>
         </div>
 
         <!-- ========== HANGMAN GAME ========== -->
@@ -542,6 +612,175 @@
             <div class="color-choices" id="colorChoices"></div>
         </div>
 
+        <!-- ========== REACTION TIME GAME ========== -->
+        <div id="reaction" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">⚡</span><span data-i18n="reactTitle">سرعة الردة</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="reactBest">أفضل</span>: <span id="reactBest">-</span>ms</div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="react-zone" id="reactZone">
+                <p class="react-msg" id="reactMsg" data-i18n="reactWait">انتظر اللون الأخضر...</p>
+                <p class="react-time" id="reactTime"></p>
+            </div>
+            <div class="react-results" id="reactResults"></div>
+        </div>
+
+        <!-- ========== BREAKOUT GAME ========== -->
+        <div id="breakout" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🧱</span><span data-i18n="breakTitle">كسر الطوب</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="breakLevel">المرحلة</span>: <span id="breakLevel">1</span></div>
+                    <div class="stat-badge"><span data-i18n="breakScore">النتيجة</span>: <span id="breakScore">0</span></div>
+                    <div class="stat-badge"><span data-i18n="breakLives">الأرواح</span>: <span id="breakLives">3</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="breakout-wrapper">
+                <div class="breakout-canvas-wrap"><canvas id="breakoutCanvas"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ========== WHACK-A-MOLE GAME ========== -->
+        <div id="whackmole" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🐹</span><span data-i18n="whackTitle">اضرب الخلد</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="whackScore">النتيجة</span>: <span id="whackScoreVal">0</span></div>
+                    <div class="stat-badge"><span data-i18n="whackTime">الوقت</span>: <span id="whackTimeLeft">30</span>s</div>
+                    <div class="stat-badge"><span data-i18n="whackCombo">كومبو</span>: <span id="whackCombo">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="whack-board" id="whackBoard"></div>
+            <button class="whack-start-btn" id="whackStartBtn"><i class="fa-solid fa-play"></i><span data-i18n="whackStart">ابدأ!</span></button>
+        </div>
+
+        <!-- ========== MATH CHALLENGE GAME ========== -->
+        <div id="mathgame" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🔢</span><span data-i18n="mathTitle">تحدي الرياضيات</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="mathScore">النتيجة</span>: <span id="mathScoreVal">0</span></div>
+                    <div class="stat-badge"><span data-i18n="mathStreak">متتالية</span>: <span id="mathStreak">0</span></div>
+                    <div class="stat-badge"><span data-i18n="mathTime">الوقت</span>: <span id="mathTimeLeft">60</span>s</div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="math-question-card">
+                <p class="math-question" id="mathQuestion">? = 5 + 3</p>
+            </div>
+            <div class="math-input-row">
+                <input class="math-input" id="mathInput" type="number" inputmode="numeric" data-i18n-placeholder="mathPlaceholder" placeholder="الجواب..." autocomplete="off">
+                <button class="math-submit-btn" id="mathSubmitBtn"><i class="fa-solid fa-check"></i></button>
+            </div>
+            <div class="math-feedback" id="mathFeedback"></div>
+        </div>
+
+        <!-- ========== DODGE GAME ========== -->
+        <div id="dodge" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">💥</span><span data-i18n="dodgeTitle">تفادي السقوط</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="dodgeScore">النتيجة</span>: <span id="dodgeScore">0</span></div>
+                    <div class="stat-badge"><span data-i18n="dodgeBest">أفضل</span>: <span id="dodgeBest">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="dodge-wrapper">
+                <div class="dodge-canvas-wrap"><canvas id="dodgeCanvas"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ========== SPOT THE DIFFERENCE GAME ========== -->
+        <div id="spotdiff" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🔍</span><span data-i18n="spotTitle">اوجد الاختلاف</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="spotFound">وجدت</span>: <span id="spotFound">0</span></div>
+                    <div class="stat-badge"><span data-i18n="spotRound">الجولة</span>: <span id="spotRound">1</span></div>
+                    <div class="stat-badge"><span data-i18n="spotTime">الوقت</span>: <span id="spotTime">0</span>s</div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <p class="spot-hint" data-i18n="spotHint">اضغط على الرمز المختلف</p>
+            <div class="spot-grid" id="spotGrid"></div>
+        </div>
+
+        <!-- ========== WORD SEARCH GAME ========== -->
+        <div id="wordsearch" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🔠</span><span data-i18n="wsTitle">البحث عن الكلمات</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="wsFound">وجدت</span>: <span id="wsFound">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="ws-word-list" id="wsWordList"></div>
+            <div class="ws-board" id="wsBoard"></div>
+            <div class="ws-controls">
+                <button class="btn-play-again" id="wsClearBtn"><i class="fa-solid fa-eraser"></i><span data-i18n="wsClear">مسح</span></button>
+            </div>
+        </div>
+
+        <!-- ========== BALLOON POP GAME ========== -->
+        <div id="balloon" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🎈</span><span data-i18n="balloonTitle">فرقع البالونات</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="balloonScore">النتيجة</span>: <span id="balloonScore">0</span></div>
+                    <div class="stat-badge"><span data-i18n="balloonTime">الوقت</span>: <span id="balloonTime">30</span>s</div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="balloon-wrapper">
+                <div class="balloon-canvas-wrap"><canvas id="balloonCanvas"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ========== TOWER STACK GAME ========== -->
+        <div id="towerstack" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🏗️</span><span data-i18n="towerTitle">بناء البرج</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="towerScore">الطوابق</span>: <span id="towerScore">0</span></div>
+                    <div class="stat-badge"><span data-i18n="towerBest">أفضل</span>: <span id="towerBest">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="tower-wrapper">
+                <div class="tower-canvas-wrap"><canvas id="towerCanvas"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ========== CATCH FRUIT GAME ========== -->
+        <div id="catchfruit" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🍎</span><span data-i18n="fruitTitle">التقط الفواكه</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="fruitScore">النتيجة</span>: <span id="fruitScore">0</span></div>
+                    <div class="stat-badge"><span data-i18n="fruitLives">الأرواح</span>: <span id="fruitLives">5</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="fruit-wrapper">
+                <div class="fruit-canvas-wrap"><canvas id="fruitCanvas"></canvas></div>
+            </div>
+        </div>
+
         <!-- ========== SHARED MODAL ========== -->
         <div class="modal-overlay" id="modalOverlay">
             <div class="modal" id="gameModal">
@@ -576,6 +815,17 @@
     <script src="rps.js"></script>
     <script src="puzzle.js"></script>
     <script src="colormatch.js"></script>
+    <script src="reaction.js"></script>
+    <script src="breakout.js"></script>
+    <script src="whackmole.js"></script>
+    <script src="mathgame.js"></script>
+    <script src="dodge.js"></script>
+    <script src="spotdiff.js"></script>
+    <script src="wordsearch.js"></script>
+    <script src="balloon.js"></script>
+    <script src="towerstack.js"></script>
+    <script src="catchfruit.js"></script>
+    <script src="effects.js"></script>
     <script src="all.min.js"></script>
 </body>
 
