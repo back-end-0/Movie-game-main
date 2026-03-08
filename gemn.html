@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="gemncss.css">
+    <link rel="stylesheet" href="hangman.css">
+    <link rel="stylesheet" href="tictactoe.css">
+    <link rel="stylesheet" href="memory.css">
+    <link rel="stylesheet" href="trivia.css">
+    <link rel="stylesheet" href="snake.css">
+    <link rel="stylesheet" href="wordle.css">
+    <link rel="stylesheet" href="game2048.css">
+    <link rel="stylesheet" href="minesweeper.css">
+    <link rel="stylesheet" href="simon.css">
+    <link rel="stylesheet" href="flappy.css">
+    <link rel="stylesheet" href="typingspeed.css">
+    <link rel="stylesheet" href="rps.css">
+    <link rel="stylesheet" href="puzzle.css">
+    <link rel="stylesheet" href="colormatch.css">
+    <link rel="stylesheet" href="all.min.css">
+    <title>Mini Games - ألعاب مصغرة</title>
+</head>
+
+<body>
+    <div class="game-container">
+
+        <!-- ========== MAIN MENU ========== -->
+        <div id="mainMenu" class="screen active">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🎮</span>
+                    <span data-i18n="menuTitle">ألعاب مصغرة</span>
+                </h1>
+                <div class="header-controls">
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                </div>
+            </header>
+            <div class="menu-grid">
+                <button class="menu-card" data-game="hangman">
+                    <span class="menu-card-icon">🎬</span>
+                    <span class="menu-card-title" data-i18n="menuHangman">لعبة المشنقة</span>
+                    <span class="menu-card-desc" data-i18n="menuHangmanDesc">خمن حروف اسم الفلم</span>
+                </button>
+                <button class="menu-card" data-game="tictactoe">
+                    <span class="menu-card-icon">❌⭕</span>
+                    <span class="menu-card-title" data-i18n="menuTicTacToe">إكس أو</span>
+                    <span class="menu-card-desc" data-i18n="menuTicTacToeDesc">لعبة لاعبين</span>
+                </button>
+                <button class="menu-card" data-game="memory">
+                    <span class="menu-card-icon">🃏</span>
+                    <span class="menu-card-title" data-i18n="menuMemory">لعبة الذاكرة</span>
+                    <span class="menu-card-desc" data-i18n="menuMemoryDesc">أوجد الأزواج المتشابهة</span>
+                </button>
+                <button class="menu-card" data-game="trivia">
+                    <span class="menu-card-icon">🧠</span>
+                    <span class="menu-card-title" data-i18n="menuTrivia">اختبر معلوماتك</span>
+                    <span class="menu-card-desc" data-i18n="menuTriviaDesc">أسئلة وأجوبة</span>
+                </button>
+                <button class="menu-card" data-game="snake">
+                    <span class="menu-card-icon">🐍</span>
+                    <span class="menu-card-title" data-i18n="menuSnake">لعبة الثعبان</span>
+                    <span class="menu-card-desc" data-i18n="menuSnakeDesc">كل واكبر</span>
+                </button>
+                <button class="menu-card" data-game="wordle">
+                    <span class="menu-card-icon">🔤</span>
+                    <span class="menu-card-title" data-i18n="menuWordle">خمن الكلمة</span>
+                    <span class="menu-card-desc" data-i18n="menuWordleDesc">خمن الكلمة في 6 محاولات</span>
+                </button>
+                <button class="menu-card" data-game="game2048">
+                    <span class="menu-card-icon">🔢</span>
+                    <span class="menu-card-title" data-i18n="menu2048">2048</span>
+                    <span class="menu-card-desc" data-i18n="menu2048Desc">ادمج الأرقام</span>
+                </button>
+                <button class="menu-card" data-game="minesweeper">
+                    <span class="menu-card-icon">💣</span>
+                    <span class="menu-card-title" data-i18n="menuMine">كاسحة الألغام</span>
+                    <span class="menu-card-desc" data-i18n="menuMineDesc">تجنب الألغام</span>
+                </button>
+                <button class="menu-card" data-game="simon">
+                    <span class="menu-card-icon">🎵</span>
+                    <span class="menu-card-title" data-i18n="menuSimon">سيمون</span>
+                    <span class="menu-card-desc" data-i18n="menuSimonDesc">تذكر التسلسل</span>
+                </button>
+                <button class="menu-card" data-game="flappy">
+                    <span class="menu-card-icon">🐦</span>
+                    <span class="menu-card-title" data-i18n="menuFlappy">الطائر</span>
+                    <span class="menu-card-desc" data-i18n="menuFlappyDesc">اطير بين العوائق</span>
+                </button>
+                <button class="menu-card" data-game="typingspeed">
+                    <span class="menu-card-icon">⌨️</span>
+                    <span class="menu-card-title" data-i18n="menuTyping">سرعة الكتابة</span>
+                    <span class="menu-card-desc" data-i18n="menuTypingDesc">اختبر سرعتك</span>
+                </button>
+                <button class="menu-card" data-game="rps">
+                    <span class="menu-card-icon">✊</span>
+                    <span class="menu-card-title" data-i18n="menuRPS">حجر ورقة مقص</span>
+                    <span class="menu-card-desc" data-i18n="menuRPSDesc">العب ضد الكمبيوتر</span>
+                </button>
+                <button class="menu-card" data-game="puzzle">
+                    <span class="menu-card-icon">🧩</span>
+                    <span class="menu-card-title" data-i18n="menuPuzzle">البازل</span>
+                    <span class="menu-card-desc" data-i18n="menuPuzzleDesc">رتب الأرقام</span>
+                </button>
+                <button class="menu-card" data-game="colormatch">
+                    <span class="menu-card-icon">🎨</span>
+                    <span class="menu-card-title" data-i18n="menuColor">تطابق الألوان</span>
+                    <span class="menu-card-desc" data-i18n="menuColorDesc">اختر اللون الصحيح</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== HANGMAN GAME ========== -->
+        <div id="hangman" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🎬</span>
+                    <span data-i18n="hangmanTitle">لعبة المشنقة</span>
+                </h1>
+                <div class="header-controls">
+                    <div class="stat-badge wrong-badge">
+                        <span class="stat-label" data-i18n="hangmanErrors">أخطاء</span>
+                        <span class="wrong-count" id="hangmanWrongCount">0</span>
+                        <span class="stat-label">/ 4</span>
+                    </div>
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="backToMenu">القائمة</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="game-board">
+                <section class="hangman-section">
+                    <div class="hangman-frame">
+                        <div class="gallows">
+                            <div class="gallows-base"></div>
+                            <div class="gallows-pole"></div>
+                            <div class="gallows-top"></div>
+                            <div class="gallows-support"></div>
+                            <div class="gallows-rope"></div>
+                        </div>
+                        <div class="stickman">
+                            <div class="stickman-head"></div>
+                            <div class="stickman-body"></div>
+                            <div class="stickman-arm-right"></div>
+                            <div class="stickman-arm-left"></div>
+                            <div class="stickman-leg-right"></div>
+                            <div class="stickman-leg-left"></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="letters-section">
+                    <div class="letters-grid" id="hangmanLettersGrid"></div>
+                </section>
+            </main>
+
+            <section class="word-section">
+                <div class="word-display" id="hangmanWordDisplay"></div>
+            </section>
+
+            <section class="input-section" id="hangmanInputSection">
+                <label class="input-label" data-i18n="hangmanInputLabel">ادخل اسم الفلم أو المسلسل</label>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <input class="game-input" id="hangmanInput" required
+                            data-i18n-placeholder="hangmanPlaceholder"
+                            placeholder="اكتب اسم الفلم هنا..." type="password" autocomplete="off">
+                        <button class="toggle-password" id="hangmanTogglePassword" type="button">
+                            <i class="fa-regular fa-eye" id="hangmanEyeIcon"></i>
+                        </button>
+                    </div>
+                    <button class="btn-submit" id="hangmanSubmit">
+                        <span data-i18n="hangmanSubmitBtn">ابدأ اللعب</span>
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+                <p class="input-error" id="hangmanError" data-i18n="hangmanInputError">الرجاء إدخال اسم الفلم</p>
+            </section>
+        </div>
+
+        <!-- ========== TIC-TAC-TOE GAME ========== -->
+        <div id="tictactoe" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">❌⭕</span>
+                    <span data-i18n="tttTitle">إكس أو</span>
+                </h1>
+                <div class="header-controls">
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="backToMenu">القائمة</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="ttt-status-bar">
+                <div class="ttt-player ttt-player-x active-turn" id="tttPlayerX">
+                    <span class="ttt-symbol">X</span>
+                    <span data-i18n="tttPlayer1">لاعب 1</span>
+                    <span class="ttt-score" id="tttScoreX">0</span>
+                </div>
+                <div class="ttt-turn-indicator" id="tttTurnIndicator">
+                    <span data-i18n="tttTurn">الدور</span>:
+                    <span id="tttCurrentTurn">X</span>
+                </div>
+                <div class="ttt-player ttt-player-o" id="tttPlayerO">
+                    <span class="ttt-symbol">O</span>
+                    <span data-i18n="tttPlayer2">لاعب 2</span>
+                    <span class="ttt-score" id="tttScoreO">0</span>
+                </div>
+            </div>
+
+            <div class="ttt-board" id="tttBoard"></div>
+
+            <button class="btn-play-again" id="tttResetBtn">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span data-i18n="tttNewRound">جولة جديدة</span>
+            </button>
+        </div>
+
+        <!-- ========== MEMORY MATCH GAME ========== -->
+        <div id="memory" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🃏</span>
+                    <span data-i18n="memTitle">لعبة الذاكرة</span>
+                </h1>
+                <div class="header-controls">
+                    <div class="stat-badge">
+                        <span data-i18n="memMoves">المحاولات</span>:
+                        <span id="memMoveCount">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span data-i18n="memPairs">الأزواج</span>:
+                        <span id="memPairCount">0</span>/8
+                    </div>
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="backToMenu">القائمة</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="mem-board" id="memBoard"></div>
+        </div>
+
+        <!-- ========== TRIVIA QUIZ GAME ========== -->
+        <div id="trivia" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🧠</span>
+                    <span data-i18n="trivTitle">اختبر معلوماتك</span>
+                </h1>
+                <div class="header-controls">
+                    <div class="stat-badge">
+                        <span data-i18n="trivScore">النتيجة</span>:
+                        <span id="trivScore">0</span>/10
+                    </div>
+                    <div class="stat-badge">
+                        <span data-i18n="trivQuestion">السؤال</span>:
+                        <span id="trivCurrent">1</span>/10
+                    </div>
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="backToMenu">القائمة</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="triv-progress">
+                <div class="triv-progress-bar" id="trivProgressBar"></div>
+            </div>
+
+            <div class="triv-question-card">
+                <p class="triv-question-text" id="trivQuestionText"></p>
+            </div>
+
+            <div class="triv-answers" id="trivAnswers"></div>
+
+            <button class="btn-submit triv-next" id="trivNextBtn" style="display:none;">
+                <span data-i18n="trivNext">السؤال التالي</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- ========== SNAKE GAME ========== -->
+        <div id="snake" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🐍</span>
+                    <span data-i18n="snakeTitle">لعبة الثعبان</span>
+                </h1>
+                <div class="header-controls">
+                    <div class="stat-badge">
+                        <span data-i18n="snakeScore">النتيجة</span>:
+                        <span id="snakeScoreVal">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span data-i18n="snakeBest">أفضل</span>:
+                        <span id="snakeBestScore">0</span>
+                    </div>
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="backToMenu">القائمة</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="snake-wrapper">
+                <div class="snake-canvas-wrap">
+                    <canvas id="snakeCanvas"></canvas>
+                </div>
+                <p class="snake-controls-hint" data-i18n="snakeControls">استخدم الأسهم أو اسحب للتحريك</p>
+                <div class="snake-dpad">
+                    <div class="snake-dpad-empty"></div>
+                    <button class="snake-dpad-btn" id="snakeBtnUp"><i class="fa-solid fa-chevron-up"></i></button>
+                    <div class="snake-dpad-empty"></div>
+                    <button class="snake-dpad-btn" id="snakeBtnLeft"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="snake-dpad-empty"></div>
+                    <button class="snake-dpad-btn" id="snakeBtnRight"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="snake-dpad-empty"></div>
+                    <button class="snake-dpad-btn" id="snakeBtnDown"><i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="snake-dpad-empty"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== WORDLE GAME ========== -->
+        <div id="wordle" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">
+                    <span class="title-icon">🔤</span>
+                    <span data-i18n="wordleTitle">خمن الكلمة</span>
+                </h1>
+                <div class="header-controls">
+                    <div class="stat-badge">
+                        <span data-i18n="wordleAttempts">المحاولات</span>:
+                        <span id="wordleAttempts">0</span>/6
+                    </div>
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="backToMenu">القائمة</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="wordle-grid" id="wordleGrid"></div>
+
+            <div class="wordle-keyboard" id="wordleKeyboard"></div>
+        </div>
+
+        <!-- ========== 2048 GAME ========== -->
+        <div id="game2048" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🔢</span><span data-i18n="g2048Title">2048</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="g2048Score">النتيجة</span>: <span id="g2048Score">0</span></div>
+                    <div class="stat-badge"><span data-i18n="g2048Best">أفضل</span>: <span id="g2048Best">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <p style="text-align:center;color:var(--text-muted);font-size:0.85rem" data-i18n="g2048Controls">استخدم الأسهم أو اسحب</p>
+            <div class="g2048-board" id="g2048Board"></div>
+        </div>
+
+        <!-- ========== MINESWEEPER GAME ========== -->
+        <div id="minesweeper" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">💣</span><span data-i18n="mineTitle">كاسحة الألغام</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="mineMines">ألغام</span>: 10</div>
+                    <div class="stat-badge"><span data-i18n="mineFlags">أعلام</span>: <span id="mineFlagCount">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <button class="mine-flag-toggle" id="mineFlagToggle" onclick="MinesweeperGame.state.flagMode=!MinesweeperGame.state.flagMode;this.classList.toggle('active')">
+                🚩 <span data-i18n="mineFlagMode">وضع العلم</span>
+            </button>
+            <div class="mine-board" id="mineBoard"></div>
+        </div>
+
+        <!-- ========== SIMON SAYS GAME ========== -->
+        <div id="simon" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🎵</span><span data-i18n="simonTitle">سيمون</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="simonRound">الجولة</span>: <span id="simonRound">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="simon-wrapper">
+                <p class="simon-status" id="simonStatus"></p>
+                <div class="simon-board">
+                    <button class="simon-btn simon-red" id="simon-red"></button>
+                    <button class="simon-btn simon-blue" id="simon-blue"></button>
+                    <button class="simon-btn simon-green" id="simon-green"></button>
+                    <button class="simon-btn simon-yellow" id="simon-yellow"></button>
+                </div>
+                <button class="simon-start-btn" id="simonStartBtn" data-i18n="simonStart">ابدأ</button>
+            </div>
+        </div>
+
+        <!-- ========== FLAPPY BIRD GAME ========== -->
+        <div id="flappy" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🐦</span><span data-i18n="flappyTitle">الطائر</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="flappyScore">النتيجة</span>: <span id="flappyScore">0</span></div>
+                    <div class="stat-badge"><span data-i18n="flappyBest">أفضل</span>: <span id="flappyBest">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="flappy-wrapper">
+                <div class="flappy-canvas-wrap"><canvas id="flappyCanvas"></canvas></div>
+            </div>
+        </div>
+
+        <!-- ========== TYPING SPEED GAME ========== -->
+        <div id="typingspeed" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">⌨️</span><span data-i18n="typeTitle">سرعة الكتابة</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="typeWPM">كلمة/دقيقة</span>: <span id="typeWPM">0</span></div>
+                    <div class="stat-badge"><span data-i18n="typeTime">الوقت</span>: <span id="typeTimeLeft">30</span>s</div>
+                    <button class="lang-toggle" type="button">
+                        <span class="lang-option" data-lang="ar">عربي</span>
+                        <span class="lang-divider">/</span>
+                        <span class="lang-option" data-lang="en">EN</span>
+                    </button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="type-words-box" id="typeWords"></div>
+            <div class="type-input-wrap">
+                <input class="type-input" id="typeInput" data-i18n-placeholder="typePlaceholder" placeholder="ابدأ الكتابة هنا..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            </div>
+        </div>
+
+        <!-- ========== ROCK PAPER SCISSORS GAME ========== -->
+        <div id="rps" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">✊</span><span data-i18n="rpsTitle">حجر ورقة مقص</span></h1>
+                <div class="header-controls">
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="rps-arena">
+                <div class="rps-player">
+                    <span class="rps-player-label" data-i18n="rpsYou">أنت</span>
+                    <span class="rps-choice" id="rpsPlayerChoice">❓</span>
+                </div>
+                <span class="rps-vs">VS</span>
+                <div class="rps-player">
+                    <span class="rps-player-label" data-i18n="rpsCPU">الكمبيوتر</span>
+                    <span class="rps-choice" id="rpsCPUChoice">❓</span>
+                </div>
+            </div>
+            <div class="rps-result" id="rpsResult"></div>
+            <div class="rps-buttons">
+                <button class="rps-btn" id="rpsRock"><span class="rps-btn-icon">🪨</span><span data-i18n="rpsRock">حجر</span></button>
+                <button class="rps-btn" id="rpsPaper"><span class="rps-btn-icon">📄</span><span data-i18n="rpsPaper">ورقة</span></button>
+                <button class="rps-btn" id="rpsScissors"><span class="rps-btn-icon">✂️</span><span data-i18n="rpsScissors">مقص</span></button>
+            </div>
+            <div class="rps-scores">
+                <div class="rps-score-item" style="color:var(--success-light)">W: <span id="rpsWins">0</span></div>
+                <div class="rps-score-item" style="color:var(--danger-light)">L: <span id="rpsLosses">0</span></div>
+                <div class="rps-score-item">D: <span id="rpsDraws">0</span></div>
+            </div>
+        </div>
+
+        <!-- ========== PUZZLE SLIDER GAME ========== -->
+        <div id="puzzle" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🧩</span><span data-i18n="puzzleTitle">البازل</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="puzzleMoves">الخطوات</span>: <span id="puzzleMoveCount">0</span></div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="puzzle-board" id="puzzleBoard"></div>
+            <button class="btn-play-again" id="puzzleShuffleBtn"><i class="fa-solid fa-shuffle"></i><span data-i18n="puzzleShuffle">خلط</span></button>
+        </div>
+
+        <!-- ========== COLOR MATCH GAME ========== -->
+        <div id="colormatch" class="screen">
+            <header class="game-header">
+                <h1 class="game-title"><span class="title-icon">🎨</span><span data-i18n="colorTitle">تطابق الألوان</span></h1>
+                <div class="header-controls">
+                    <div class="stat-badge"><span data-i18n="colorScore">النتيجة</span>: <span id="colorScoreVal">0</span></div>
+                    <div class="stat-badge"><span data-i18n="colorTime">الوقت</span>: <span id="colorTimeLeft">20</span>s</div>
+                    <button class="lang-toggle" type="button"><span class="lang-option" data-lang="ar">عربي</span><span class="lang-divider">/</span><span class="lang-option" data-lang="en">EN</span></button>
+                    <button class="btn-back" onclick="Navigation.goHome()"><i class="fa-solid fa-house"></i><span data-i18n="backToMenu">القائمة</span></button>
+                </div>
+            </header>
+            <div class="color-display-card">
+                <p class="color-question" data-i18n="colorQuestion">ما هو لون النص؟</p>
+                <div class="color-display" id="colorDisplay"></div>
+            </div>
+            <div class="color-choices" id="colorChoices"></div>
+        </div>
+
+        <!-- ========== SHARED MODAL ========== -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal" id="gameModal">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-message" id="modalMessage"></p>
+                <button class="btn-play-again" id="modalBtn">العب مرة أخرى</button>
+            </div>
+        </div>
+
+        <!-- ========== AUDIO ========== -->
+        <audio id="audioLose" src="./mixkit-horror-lose-2028.wav" preload="auto"></audio>
+        <audio id="audioWin" src="./yay-6120.mp3" preload="auto"></audio>
+        <audio id="audioCorrect" src="./short-success-sound-glockenspiel-treasure-video-game-6346.mp3" preload="auto"></audio>
+        <audio id="audioWrong" src="./failure-drum-sound-effect-1-46093.mp3" preload="auto"></audio>
+    </div>
+
+    <!-- Scripts in dependency order -->
+    <script src="shared.js"></script>
+    <script src="navigation.js"></script>
+    <script src="hangman.js"></script>
+    <script src="tictactoe.js"></script>
+    <script src="memory.js"></script>
+    <script src="trivia.js"></script>
+    <script src="snake.js"></script>
+    <script src="wordle.js"></script>
+    <script src="game2048.js"></script>
+    <script src="minesweeper.js"></script>
+    <script src="simon.js"></script>
+    <script src="flappy.js"></script>
+    <script src="typingspeed.js"></script>
+    <script src="rps.js"></script>
+    <script src="puzzle.js"></script>
+    <script src="colormatch.js"></script>
+    <script src="all.min.js"></script>
+</body>
+
+</html>
