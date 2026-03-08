@@ -42,4 +42,49 @@ document.addEventListener("DOMContentLoaded", () => {
             if (game) Navigation.navigateTo(game);
         });
     });
+
+    // ===== Menu Search =====
+    const searchInput = document.getElementById("menuSearchInput");
+    const searchClear = document.getElementById("menuSearchClear");
+    const noResults = document.getElementById("menuNoResults");
+    const sectionLabel = document.querySelector(".menu-section-label");
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLowerCase();
+            const cards = document.querySelectorAll(".menu-card");
+            let visibleCount = 0;
+
+            // Show/hide clear button
+            if (searchClear) {
+                searchClear.classList.toggle("visible", query.length > 0);
+            }
+
+            cards.forEach(card => {
+                const title = (card.querySelector(".menu-card-title")?.textContent || "").toLowerCase();
+                const desc = (card.querySelector(".menu-card-desc")?.textContent || "").toLowerCase();
+                const matches = !query || title.includes(query) || desc.includes(query);
+                card.classList.toggle("search-hidden", !matches);
+                if (matches) visibleCount++;
+            });
+
+            // Show/hide no results
+            if (noResults) {
+                noResults.classList.toggle("visible", visibleCount === 0 && query.length > 0);
+            }
+            // Hide section label when searching
+            if (sectionLabel) {
+                sectionLabel.style.display = query.length > 0 ? "none" : "";
+            }
+        });
+
+        // Clear button
+        if (searchClear) {
+            searchClear.addEventListener("click", () => {
+                searchInput.value = "";
+                searchInput.dispatchEvent(new Event("input"));
+                searchInput.focus();
+            });
+        }
+    }
 });

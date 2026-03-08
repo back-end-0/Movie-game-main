@@ -35,15 +35,35 @@
 </head>
 
 <body>
+    <!-- Splash Loading Screen -->
+    <div class="splash-screen">
+        <span class="splash-icon">🎮</span>
+        <span class="splash-text">Ahmed Alaa</span>
+        <div class="splash-bar"></div>
+    </div>
+
+    <!-- Animated Background Particles -->
+    <div class="bg-particles">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span>
+    </div>
     <div class="game-container">
 
         <!-- ========== MAIN MENU ========== -->
         <div id="mainMenu" class="screen active">
-            <!-- Logo / Branding -->
-            <div class="brand-logo">
-                <div class="brand-avatar">A</div>
-                <div class="brand-info">
-                    <span class="brand-name">Ahmed Alaa</span>
+            <!-- Hero / Branding -->
+            <div class="brand-hero">
+                <div class="brand-avatar-wrap">
+                    <div class="brand-avatar">A</div>
+                </div>
+                <h2 class="brand-name">Ahmed Alaa</h2>
+                <p class="brand-tagline" data-i18n="brandTagline">عالم الألعاب المصغرة</p>
+                <div class="brand-hero-line"></div>
+                <div class="brand-games-count">
+                    <span>🎮</span>
+                    <span class="count-num">24</span>
+                    <span data-i18n="brandGamesCount">لعبة متاحة</span>
                 </div>
             </div>
             <header class="game-header">
@@ -59,6 +79,21 @@
                     </button>
                 </div>
             </header>
+            <div class="menu-search">
+                <input type="text" class="menu-search-input" id="menuSearchInput"
+                    data-i18n-placeholder="menuSearchPlaceholder" placeholder="ابحث عن لعبة..." autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass menu-search-icon"></i>
+                <button class="menu-search-clear" id="menuSearchClear" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="menu-no-results" id="menuNoResults">
+                <span class="no-results-icon">🔍</span>
+                <span data-i18n="menuNoResults">لا توجد نتائج</span>
+            </div>
+            <div class="menu-section-label">
+                <span data-i18n="menuChooseGame">اختر لعبتك</span>
+            </div>
             <div class="menu-grid">
                 <button class="menu-card" data-game="hangman">
                     <span class="menu-card-icon">🎬</span>

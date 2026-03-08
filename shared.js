@@ -52,8 +52,12 @@ const i18n = {
         menuTowerDesc: "ابني أعلى برج",
         menuFruit: "التقط الفواكه",
         menuFruitDesc: "التقط وتجنب القنابل",
-        brandTagline: "مطور ألعاب",
+        brandTagline: "عالم الألعاب المصغرة",
         brandFooter: "صنع بواسطة",
+        brandGamesCount: "لعبة متاحة",
+        menuChooseGame: "اختر لعبتك",
+        menuSearchPlaceholder: "ابحث عن لعبة...",
+        menuNoResults: "لا توجد نتائج",
     },
     en: {
         menuTitle: "Mini Games",
@@ -107,8 +111,12 @@ const i18n = {
         menuTowerDesc: "Build the tallest tower",
         menuFruit: "Catch Fruits",
         menuFruitDesc: "Catch & dodge bombs",
-        brandTagline: "Game Developer",
+        brandTagline: "Mini Games World",
         brandFooter: "Made by",
+        brandGamesCount: "games available",
+        menuChooseGame: "Choose Your Game",
+        menuSearchPlaceholder: "Search for a game...",
+        menuNoResults: "No results found",
     },
 };
 
