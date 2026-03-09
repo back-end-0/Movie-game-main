@@ -219,45 +219,321 @@ const Confetti = {
 };
 
 // ===== Enhanced Modal with confetti and sounds =====
-const _originalShowModal = showModal;
-showModal = function(config) {
-    SFX.unlock();
-    if (config.type === "win") {
-        setTimeout(() => Confetti.burst(), 200);
-        setTimeout(() => SFX.levelUp(), 100);
-        vibrate([50, 30, 50, 30, 100]);
-    } else if (config.type === "lose") {
-        SFX.drop();
-        vibrate([200]);
-    }
-    _originalShowModal(config);
-};
+if (typeof showModal === "function") {
+    const _originalShowModal = showModal;
+    showModal = function(config) {
+        SFX.unlock();
+        if (config.type === "win") {
+            setTimeout(() => Confetti.burst(), 200);
+            setTimeout(() => SFX.levelUp(), 100);
+            vibrate([50, 30, 50, 30, 100]);
+        } else if (config.type === "lose") {
+            SFX.drop();
+            vibrate([200]);
+        }
+        _originalShowModal(config);
+    };
+}
 
 // ===== Enhanced playSound with SFX fallback =====
-const _originalPlaySound = playSound;
-playSound = function(audioId, rate = 1) {
-    SFX.unlock();
-    // Play Web Audio SFX as enhancement
-    switch(audioId) {
-        case "audioCorrect": SFX.pop(); vibrate(30); break;
-        case "audioWrong": SFX.hit(); vibrate([50, 20, 50]); break;
-        case "audioWin": vibrate([50, 30, 50, 30, 100]); break;
-        case "audioLose": SFX.explosion(); vibrate([200]); break;
+if (typeof playSound === "function") {
+    const _originalPlaySound = playSound;
+    playSound = function(audioId, rate = 1) {
+        SFX.unlock();
+        switch(audioId) {
+            case "audioCorrect": SFX.pop(); vibrate(30); break;
+            case "audioWrong": SFX.hit(); vibrate([50, 20, 50]); break;
+            case "audioWin": vibrate([50, 30, 50, 30, 100]); break;
+            case "audioLose": SFX.explosion(); vibrate([200]); break;
+        }
+        _originalPlaySound(audioId, rate);
+    };
+}
+
+// ===== Interactive Background + Mouse Trail =====
+const MouseTrail = {
+    canvas: null, ctx: null, active: false,
+    // Smooth cursor trail
+    trail: [],
+    maxTrail: 20,
+    // Floating particles that react to mouse
+    dots: [],
+    numDots: 50,
+    // Mouse
+    mouse: { x: -999, y: -999 },
+    animId: null,
+    attractRadius: 180,
+    connectDist: 120,
+
+    init() {
+        try {
+            this.canvas = document.createElement("canvas");
+            this.canvas.id = "mouseTrailCanvas";
+            this.canvas.style.position = "fixed";
+            this.canvas.style.top = "0";
+            this.canvas.style.left = "0";
+            this.canvas.style.width = "100%";
+            this.canvas.style.height = "100%";
+            this.canvas.style.pointerEvents = "none";
+            this.canvas.style.zIndex = "9990";
+            document.body.appendChild(this.canvas);
+            this.ctx = this.canvas.getContext("2d");
+            this.resize();
+            this.createDots();
+            window.addEventListener("resize", () => { this.resize(); this.createDots(); });
+
+            var self = this;
+            document.addEventListener("mousemove", function(e) {
+                self.mouse.x = e.clientX;
+                self.mouse.y = e.clientY;
+                self.trail.push({ x: e.clientX, y: e.clientY });
+                if (self.trail.length > self.maxTrail) self.trail.shift();
+            });
+
+            document.addEventListener("touchmove", function(e) {
+                var t = e.touches[0];
+                self.mouse.x = t.clientX;
+                self.mouse.y = t.clientY;
+                self.trail.push({ x: t.clientX, y: t.clientY });
+                if (self.trail.length > self.maxTrail) self.trail.shift();
+            }, { passive: true });
+
+            this.active = true;
+            this.loop();
+        } catch(err) {
+            console.error("MouseTrail init error:", err);
+        }
+    },
+
+    resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth || 800;
+        this.canvas.height = window.innerHeight || 600;
+    },
+
+    createDots() {
+        var W = this.canvas.width;
+        var H = this.canvas.height;
+        this.dots = [];
+        for (var i = 0; i < this.numDots; i++) {
+            this.dots.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                baseX: 0, baseY: 0,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: 1.2 + Math.random() * 1.8,
+                // Hue: purple/blue/teal range
+                color: i % 3 === 0 ? [99,102,241] : i % 3 === 1 ? [139,92,246] : [16,185,129],
+                alpha: 0.15 + Math.random() * 0.25
+            });
+            this.dots[i].baseX = this.dots[i].x;
+            this.dots[i].baseY = this.dots[i].y;
+        }
+    },
+
+    loop() {
+        if (!this.active) return;
+        var ctx = this.ctx;
+        if (!ctx) return;
+        var W = this.canvas.width;
+        var H = this.canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        var mx = this.mouse.x;
+        var my = this.mouse.y;
+        var hasM = mx > 0 && my > 0;
+
+        // === 1. Update & draw floating dots ===
+        for (var i = 0; i < this.dots.length; i++) {
+            var d = this.dots[i];
+
+            // Drift slowly
+            d.x += d.vx;
+            d.y += d.vy;
+
+            // Wrap around edges
+            if (d.x < -10) d.x = W + 10;
+            if (d.x > W + 10) d.x = -10;
+            if (d.y < -10) d.y = H + 10;
+            if (d.y > H + 10) d.y = -10;
+
+            // Attract gently toward mouse
+            if (hasM) {
+                var ddx = mx - d.x;
+                var ddy = my - d.y;
+                var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+                if (dist < this.attractRadius && dist > 1) {
+                    var force = (1 - dist / this.attractRadius) * 0.015;
+                    d.vx += (ddx / dist) * force;
+                    d.vy += (ddy / dist) * force;
+                }
+            }
+
+            // Dampen velocity
+            d.vx *= 0.99;
+            d.vy *= 0.99;
+
+            // Draw dot
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + d.color[0] + "," + d.color[1] + "," + d.color[2] + "," + d.alpha + ")";
+            ctx.fill();
+
+            // Soft glow around dot
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r * 3, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + d.color[0] + "," + d.color[1] + "," + d.color[2] + "," + (d.alpha * 0.08) + ")";
+            ctx.fill();
+        }
+
+        // === 2. Draw connection lines between nearby dots ===
+        for (var i = 0; i < this.dots.length; i++) {
+            for (var j = i + 1; j < this.dots.length; j++) {
+                var a = this.dots[i];
+                var b = this.dots[j];
+                var ddx = a.x - b.x;
+                var ddy = a.y - b.y;
+                var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+                if (dist < this.connectDist) {
+                    var lineAlpha = (1 - dist / this.connectDist) * 0.12;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.strokeStyle = "rgba(99,102,241," + lineAlpha + ")";
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // === 3. Connect dots near mouse with brighter lines ===
+        if (hasM) {
+            for (var i = 0; i < this.dots.length; i++) {
+                var d = this.dots[i];
+                var ddx = mx - d.x;
+                var ddy = my - d.y;
+                var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+                if (dist < this.attractRadius) {
+                    var lineAlpha = (1 - dist / this.attractRadius) * 0.2;
+                    ctx.beginPath();
+                    ctx.moveTo(d.x, d.y);
+                    ctx.lineTo(mx, my);
+                    ctx.strokeStyle = "rgba(139,92,246," + lineAlpha + ")";
+                    ctx.lineWidth = 0.6;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // === 4. Draw smooth cursor trail ===
+        if (this.trail.length > 2) {
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            for (var i = 1; i < this.trail.length; i++) {
+                var t = i / this.trail.length;
+                var p0 = this.trail[i - 1];
+                var p1 = this.trail[i];
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1.x, p1.y);
+                ctx.strokeStyle = "rgba(139,92,246," + (t * 0.3) + ")";
+                ctx.lineWidth = t * 2.5;
+                ctx.stroke();
+            }
+
+            // Cursor glow
+            if (hasM) {
+                var grd = ctx.createRadialGradient(mx, my, 0, mx, my, 50);
+                grd.addColorStop(0, "rgba(99,102,241,0.12)");
+                grd.addColorStop(0.5, "rgba(139,92,246,0.04)");
+                grd.addColorStop(1, "rgba(99,102,241,0)");
+                ctx.fillStyle = grd;
+                ctx.beginPath();
+                ctx.arc(mx, my, 50, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Bright core dot
+                ctx.beginPath();
+                ctx.arc(mx, my, 2, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(199,190,255,0.5)";
+                ctx.fill();
+            }
+        }
+
+        // Decay trail when mouse stops
+        if (this.trail.length > 0) {
+            var last = this.trail[this.trail.length - 1];
+            var ddx = last.x - this.mouse.x;
+            var ddy = last.y - this.mouse.y;
+            if (ddx * ddx + ddy * ddy < 1) {
+                if (this.trail.length > 1) this.trail.shift();
+            }
+        }
+
+        var self = this;
+        this.animId = requestAnimationFrame(function() { self.loop(); });
+    },
+
+    destroy() {
+        this.active = false;
+        if (this.animId) cancelAnimationFrame(this.animId);
+        if (this.canvas) this.canvas.remove();
+        this.canvas = null;
     }
-    // Also play original audio file
-    _originalPlaySound(audioId, rate);
 };
+
+// ===== Init mouse trail immediately or on ready =====
+(function() {
+    function startMouseTrail() {
+        if (!MouseTrail.active) {
+            try { MouseTrail.init(); } catch(e) { console.error("MouseTrail:", e); }
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startMouseTrail);
+    } else {
+        startMouseTrail();
+    }
+})();
 
 // ===== Menu card click sound =====
 document.addEventListener("DOMContentLoaded", () => {
+
+    // Parallax on hero section orbs
+    const hero = document.querySelector(".brand-hero");
+    if (hero) {
+        document.addEventListener("mousemove", (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            hero.style.setProperty("--parallax-x", x + "px");
+            hero.style.setProperty("--parallax-y", y + "px");
+        });
+    }
     // Unlock audio on first touch/click
     const unlockHandler = () => { SFX.unlock(); document.removeEventListener("click", unlockHandler); document.removeEventListener("touchstart", unlockHandler); };
     document.addEventListener("click", unlockHandler);
     document.addEventListener("touchstart", unlockHandler);
 
-    // Menu card sounds
+    // Menu card sounds + 3D tilt effect
     document.querySelectorAll(".menu-card").forEach(card => {
         card.addEventListener("click", () => { SFX.swoosh(); vibrate(20); });
+
+        // 3D tilt on mouse move
+        card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -8;
+            const rotateY = ((x - centerX) / centerX) * 8;
+            card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px) scale(1.02)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+        });
     });
 
     // Back button sounds
