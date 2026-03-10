@@ -253,17 +253,16 @@ if (typeof playSound === "function") {
 // ===== Interactive Background + Mouse Trail =====
 const MouseTrail = {
     canvas: null, ctx: null, active: false,
-    // Smooth cursor trail
     trail: [],
-    maxTrail: 20,
-    // Floating particles that react to mouse
+    maxTrail: 30,
     dots: [],
-    numDots: 50,
-    // Mouse
+    numDots: 65,
     mouse: { x: -999, y: -999 },
     animId: null,
-    attractRadius: 180,
-    connectDist: 120,
+    attractRadius: 200,
+    pushRadius: 50,
+    connectDist: 140,
+    time: 0,
 
     init() {
         try {
@@ -315,25 +314,34 @@ const MouseTrail = {
         var W = this.canvas.width;
         var H = this.canvas.height;
         this.dots = [];
+        var colors = [
+            [99,102,241],  // indigo
+            [139,92,246],  // purple
+            [16,185,129],  // emerald
+            [245,158,11],  // amber
+            [236,72,153],  // pink
+            [56,189,248],  // sky blue
+        ];
         for (var i = 0; i < this.numDots; i++) {
+            var c = colors[i % colors.length];
             this.dots.push({
                 x: Math.random() * W,
                 y: Math.random() * H,
-                baseX: 0, baseY: 0,
-                vx: (Math.random() - 0.5) * 0.4,
-                vy: (Math.random() - 0.5) * 0.4,
-                r: 1.2 + Math.random() * 1.8,
-                // Hue: purple/blue/teal range
-                color: i % 3 === 0 ? [99,102,241] : i % 3 === 1 ? [139,92,246] : [16,185,129],
-                alpha: 0.15 + Math.random() * 0.25
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3,
+                r: 1 + Math.random() * 2,
+                color: c,
+                alpha: 0.12 + Math.random() * 0.2,
+                baseAlpha: 0.12 + Math.random() * 0.2,
+                pulseOffset: Math.random() * Math.PI * 2,
+                pulseSpeed: 0.01 + Math.random() * 0.02
             });
-            this.dots[i].baseX = this.dots[i].x;
-            this.dots[i].baseY = this.dots[i].y;
         }
     },
 
     loop() {
         if (!this.active) return;
+        this.time++;
         var ctx = this.ctx;
         if (!ctx) return;
         var W = this.canvas.width;
@@ -348,66 +356,88 @@ const MouseTrail = {
         for (var i = 0; i < this.dots.length; i++) {
             var d = this.dots[i];
 
-            // Drift slowly
+            // Gentle pulse
+            var pulse = Math.sin(this.time * d.pulseSpeed + d.pulseOffset);
+            d.alpha = d.baseAlpha + pulse * 0.06;
+            var drawR = d.r + pulse * 0.3;
+
             d.x += d.vx;
             d.y += d.vy;
 
-            // Wrap around edges
-            if (d.x < -10) d.x = W + 10;
-            if (d.x > W + 10) d.x = -10;
-            if (d.y < -10) d.y = H + 10;
-            if (d.y > H + 10) d.y = -10;
+            // Wrap
+            if (d.x < -20) d.x = W + 20;
+            if (d.x > W + 20) d.x = -20;
+            if (d.y < -20) d.y = H + 20;
+            if (d.y > H + 20) d.y = -20;
 
-            // Attract gently toward mouse
             if (hasM) {
                 var ddx = mx - d.x;
                 var ddy = my - d.y;
                 var dist = Math.sqrt(ddx * ddx + ddy * ddy);
-                if (dist < this.attractRadius && dist > 1) {
-                    var force = (1 - dist / this.attractRadius) * 0.015;
+
+                // Push away if too close
+                if (dist < this.pushRadius && dist > 1) {
+                    var push = (1 - dist / this.pushRadius) * 0.08;
+                    d.vx -= (ddx / dist) * push;
+                    d.vy -= (ddy / dist) * push;
+                }
+                // Attract gently from mid range
+                else if (dist < this.attractRadius && dist > 1) {
+                    var force = (1 - dist / this.attractRadius) * 0.012;
                     d.vx += (ddx / dist) * force;
                     d.vy += (ddy / dist) * force;
                 }
+
+                // Glow brighter near mouse
+                if (dist < this.attractRadius) {
+                    var boost = (1 - dist / this.attractRadius);
+                    d.alpha = Math.min(0.7, d.alpha + boost * 0.3);
+                    drawR = d.r + boost * 1.5;
+                }
             }
 
-            // Dampen velocity
-            d.vx *= 0.99;
-            d.vy *= 0.99;
+            d.vx *= 0.985;
+            d.vy *= 0.985;
 
-            // Draw dot
+            // Main dot
             ctx.beginPath();
-            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.arc(d.x, d.y, drawR, 0, Math.PI * 2);
             ctx.fillStyle = "rgba(" + d.color[0] + "," + d.color[1] + "," + d.color[2] + "," + d.alpha + ")";
             ctx.fill();
 
-            // Soft glow around dot
+            // Soft glow halo
             ctx.beginPath();
-            ctx.arc(d.x, d.y, d.r * 3, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(" + d.color[0] + "," + d.color[1] + "," + d.color[2] + "," + (d.alpha * 0.08) + ")";
+            ctx.arc(d.x, d.y, drawR * 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(" + d.color[0] + "," + d.color[1] + "," + d.color[2] + "," + (d.alpha * 0.06) + ")";
             ctx.fill();
         }
 
-        // === 2. Draw connection lines between nearby dots ===
+        // === 2. Connection lines between nearby dots ===
+        ctx.lineWidth = 0.6;
         for (var i = 0; i < this.dots.length; i++) {
             for (var j = i + 1; j < this.dots.length; j++) {
                 var a = this.dots[i];
                 var b = this.dots[j];
                 var ddx = a.x - b.x;
                 var ddy = a.y - b.y;
-                var dist = Math.sqrt(ddx * ddx + ddy * ddy);
-                if (dist < this.connectDist) {
-                    var lineAlpha = (1 - dist / this.connectDist) * 0.12;
+                var distSq = ddx * ddx + ddy * ddy;
+                if (distSq < this.connectDist * this.connectDist) {
+                    var dist = Math.sqrt(distSq);
+                    var lineAlpha = (1 - dist / this.connectDist) * 0.1;
+                    // Blend colors of both dots
+                    var mr = (a.color[0] + b.color[0]) >> 1;
+                    var mg = (a.color[1] + b.color[1]) >> 1;
+                    var mb = (a.color[2] + b.color[2]) >> 1;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
-                    ctx.strokeStyle = "rgba(99,102,241," + lineAlpha + ")";
-                    ctx.lineWidth = 0.5;
+                    ctx.strokeStyle = "rgba(" + mr + "," + mg + "," + mb + "," + lineAlpha + ")";
                     ctx.stroke();
                 }
             }
         }
 
-        // === 3. Connect dots near mouse with brighter lines ===
+        // === 3. Mouse-to-dot connections (brighter, gradient lines) ===
         if (hasM) {
             for (var i = 0; i < this.dots.length; i++) {
                 var d = this.dots[i];
@@ -415,48 +445,58 @@ const MouseTrail = {
                 var ddy = my - d.y;
                 var dist = Math.sqrt(ddx * ddx + ddy * ddy);
                 if (dist < this.attractRadius) {
-                    var lineAlpha = (1 - dist / this.attractRadius) * 0.2;
+                    var lineAlpha = (1 - dist / this.attractRadius) * 0.18;
+                    var grad = ctx.createLinearGradient(d.x, d.y, mx, my);
+                    grad.addColorStop(0, "rgba(" + d.color[0] + "," + d.color[1] + "," + d.color[2] + "," + lineAlpha + ")");
+                    grad.addColorStop(1, "rgba(139,92,246," + (lineAlpha * 0.5) + ")");
                     ctx.beginPath();
                     ctx.moveTo(d.x, d.y);
                     ctx.lineTo(mx, my);
-                    ctx.strokeStyle = "rgba(139,92,246," + lineAlpha + ")";
-                    ctx.lineWidth = 0.6;
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 0.5 + (1 - dist / this.attractRadius) * 0.5;
                     ctx.stroke();
                 }
             }
         }
 
-        // === 4. Draw smooth cursor trail ===
-        if (this.trail.length > 2) {
+        // === 4. Smooth cursor trail with curve ===
+        if (this.trail.length > 3) {
             ctx.lineCap = "round";
             ctx.lineJoin = "round";
-            for (var i = 1; i < this.trail.length; i++) {
+
+            // Draw as smooth quadratic curves
+            for (var i = 2; i < this.trail.length; i++) {
                 var t = i / this.trail.length;
-                var p0 = this.trail[i - 1];
-                var p1 = this.trail[i];
+                var p0 = this.trail[i - 2];
+                var p1 = this.trail[i - 1];
+                var p2 = this.trail[i];
+                // Midpoints for smoothing
+                var cpx = (p0.x + p1.x + p2.x) / 3;
+                var cpy = (p0.y + p1.y + p2.y) / 3;
+
                 ctx.beginPath();
-                ctx.moveTo(p0.x, p0.y);
-                ctx.lineTo(p1.x, p1.y);
-                ctx.strokeStyle = "rgba(139,92,246," + (t * 0.3) + ")";
+                ctx.moveTo(p1.x, p1.y);
+                ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
+                ctx.strokeStyle = "rgba(139,92,246," + (t * 0.25) + ")";
                 ctx.lineWidth = t * 2.5;
                 ctx.stroke();
             }
 
-            // Cursor glow
+            // Cursor ambient glow
             if (hasM) {
-                var grd = ctx.createRadialGradient(mx, my, 0, mx, my, 50);
-                grd.addColorStop(0, "rgba(99,102,241,0.12)");
-                grd.addColorStop(0.5, "rgba(139,92,246,0.04)");
+                var grd = ctx.createRadialGradient(mx, my, 0, mx, my, 55);
+                grd.addColorStop(0, "rgba(99,102,241,0.1)");
+                grd.addColorStop(0.4, "rgba(139,92,246,0.04)");
                 grd.addColorStop(1, "rgba(99,102,241,0)");
                 ctx.fillStyle = grd;
                 ctx.beginPath();
-                ctx.arc(mx, my, 50, 0, Math.PI * 2);
+                ctx.arc(mx, my, 55, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Bright core dot
+                // Core dot
                 ctx.beginPath();
                 ctx.arc(mx, my, 2, 0, Math.PI * 2);
-                ctx.fillStyle = "rgba(199,190,255,0.5)";
+                ctx.fillStyle = "rgba(220,215,255,0.45)";
                 ctx.fill();
             }
         }
